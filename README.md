@@ -1,2 +1,32 @@
-# engineering-case-studies
-Real-world engineering case studies, governed AI execution, enterprise assurance, cybersecurity and operational intelligence by CAUSVEN.
+# CAUSVEN Engineering Case Studies
+
+**Engineering evidence from real operational work.**
+
+This repository presents selected engineering case studies from CAUSVEN, with a focus on governed AI execution, enterprise assurance, cybersecurity and operational intelligence.
+
+Each case describes a documented engineering problem, the rationale behind the intervention, the observed results and the limits of the verification performed. Our objective is to demonstrate disciplined engineering through concrete outcomes rather than broad claims about automation or security.
+
+## Case studies
+
+| Case | Engineering focus | Recorded outcome |
+| --- | --- | --- |
+| [CS-001 — Deployment artifact exposure](case-studies/CS-001-deployment-artifact-exposure/README.md) | Exposure remediation, integrity preservation and regression verification | Remediated within the validated scope |
+
+## Engineering principles
+
+Our approach emphasizes explicit authority, bounded changes, security by design, recoverability and evidence-based verification. A successful intervention must address the identified problem without unnecessarily disrupting legitimate application behavior.
+
+## SAFEDEV
+
+**Governed AI Execution, Enterprise Assurance & Operational Intelligence.**
+
+SAFEDEV is proprietary technology developed and operated by CAUSVEN. The case studies in this repository describe selected operational applications of the technology; they do not represent blanket certification of SAFEDEV or the systems involved.
+
+## Publication scope
+
+These are sanitized accounts of documented work, not implementation guides or independently audited reports. System identities, proprietary implementations, sensitive operational details and underlying evidence are intentionally withheld. Results apply only to the scope and conditions described in each case.
+
+For responsible disclosure, see [SECURITY.md](SECURITY.md). For intellectual property and reuse information, see [NOTICE.md](NOTICE.md).
+
+**CAUSVEN — Enterprise Technology & AI Orchestration**  
+[causven.com](https://causven.com/)
