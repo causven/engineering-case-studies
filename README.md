@@ -11,6 +11,7 @@ Each case describes a documented engineering problem, the rationale behind the i
 | Case | Engineering focus | Recorded outcome |
 | --- | --- | --- |
 | [CS-001 — Deployment artifact exposure](case-studies/CS-001-deployment-artifact-exposure/README.md) | Exposure remediation, integrity preservation and regression verification | Remediated within the validated scope |
+| [CS-002 — Privilege escalation prevention and execution authority isolation](case-studies/CS-002-privilege-escalation-prevention/README.md) | AI execution security, privilege management and OS-enforced isolation | Scoped synthetic boundary qualification passed |
 
 ## Engineering principles
 
