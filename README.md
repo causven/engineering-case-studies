@@ -13,6 +13,12 @@ Each case describes a documented engineering problem, the rationale behind the i
 | [CS-001 — Deployment artifact exposure](case-studies/CS-001-deployment-artifact-exposure/README.md) | Exposure remediation, integrity preservation and regression verification | Remediated within the validated scope |
 | [CS-002 — Privilege escalation prevention and execution authority isolation](case-studies/CS-002-privilege-escalation-prevention/README.md) | AI execution security, privilege management and OS-enforced isolation | Scoped synthetic boundary qualification passed |
 
+## Engineering insights
+
+General technical perspectives on the design of trustworthy AI-driven systems. These articles use conceptual or hypothetical scenarios and are distinct from documented case studies; they do not assert product qualification or verified operational outcomes.
+
+- [When AI Execution Fails: Engineering Systems That Preserve Trust](engineering-insights/when-ai-execution-fails/README.md) — authorization, replay protection, state integrity and controlled recovery.
+
 ## Engineering principles
 
 Our approach emphasizes explicit authority, bounded changes, security by design, recoverability and evidence-based verification. A successful intervention must address the identified problem without unnecessarily disrupting legitimate application behavior.
@@ -25,7 +31,7 @@ SAFEDEV is proprietary technology developed and operated by CAUSVEN. The case st
 
 ## Publication scope
 
-These are sanitized accounts of documented work, not implementation guides or independently audited reports. System identities, proprietary implementations, sensitive operational details and underlying evidence are intentionally withheld. Results apply only to the scope and conditions described in each case.
+The case studies are sanitized accounts of documented work, not implementation guides or independently audited reports. System identities, proprietary implementations, sensitive operational details and underlying evidence are intentionally withheld. Results apply only to the scope and conditions described in each case.
 
 For responsible disclosure, see [SECURITY.md](SECURITY.md). For intellectual property and reuse information, see [NOTICE.md](NOTICE.md).
 
