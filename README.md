@@ -19,6 +19,8 @@ General technical perspectives on the design of trustworthy AI-driven systems. T
 
 - [When AI Execution Fails: Engineering Systems That Preserve Trust](engineering-insights/when-ai-execution-fails/README.md) — authorization, replay protection, state integrity and controlled recovery.
 
+- [Post-Quantum Security in Next-Generation AI Infrastructure](engineering-insights/post-quantum-security-in-ai-infrastructure/README.md) — cryptographic agility, trust boundaries and enterprise qualification.
+
 ## Engineering principles
 
 Our approach emphasizes explicit authority, bounded changes, security by design, recoverability and evidence-based verification. A successful intervention must address the identified problem without unnecessarily disrupting legitimate application behavior.
