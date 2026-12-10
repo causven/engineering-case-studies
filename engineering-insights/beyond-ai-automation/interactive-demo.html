@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAUSVEN | Governed engineering demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101722;color:#e3eaf3;font:16px/1.6 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:40px 24px}header{border-bottom:1px solid #35445a;margin-bottom:24px}h1{font-size:clamp(28px,5vw,42px);line-height:1.15}small,p{color:#b4c3d6}label{display:block;margin-bottom:6px}select,button{font:inherit;padding:12px;border:1px solid #526782;border-radius:8px;color:#e3eaf3;background:#1a293c}select{width:100%}button{cursor:pointer;margin:12px 8px 12px 0}button:hover{background:#304764}button:focus-visible,select:focus-visible{outline:3px solid #90c4ff}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.panel{border:1px solid #35445a;padding:20px;border-radius:10px;background:#162131}.value{font-size:34px;font-weight:600;display:block}.terminal{white-space:pre-wrap;overflow-wrap:anywhere;min-height:110px;padding:20px;background:#080e17;border:1px solid #35445a;border-radius:10px;font:14px/1.7 monospace}.brand{letter-spacing:.22em;font-weight:600;color:#9eb8d9}footer{margin-top:24px;font-size:13px;color:#b4c3d6}@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">CAUSVEN / ENGINEERING INSIGHTS</div><h1>Governed execution</h1><p>Standalone visual demonstration of six fictional transaction outcomes.</p></header>
+<label for="scenario">Select scenario</label>
+<select id="scenario">
+<option value="0">Authorized request</option>
+<option value="1">Injected failure</option>
+<option value="2">Unauthorized request</option>
+<option value="3">Duplicate request</option>
+<option value="4">Stale baseline</option>
+<option value="5">Conflicting request identity</option>
+</select>
+<button id="run">Run simulation</button><button id="reset">Reset</button>
+<div class="grid"><section class="panel"><small>INITIAL VERSION</small><span class="value" id="before">1</span></section><section class="panel"><small>FINAL VERSION</small><span class="value" id="after">—</span></section></div>
+<p id="status" role="status">Ready</p><pre class="terminal" id="log">Select a scenario and run.</pre>
+<footer>This deterministic visual simulation does not execute SQLite, authenticate users, access a network, or represent a qualified product. No proprietary implementation is included.</footer>
+</main>
+<script>
+"use strict";
+const scenarios=[
+[1,2,1,"COMMITTED",["Simulated authority accepted","Baseline matched","Version and journal updated together"]],
+[1,1,0,"ROLLED_BACK",["Simulated authority accepted","Injected pre-commit failure","Original state restored"]],
+[1,1,0,"DENIED",["Simulated authority rejected","No transaction started"]],
+[2,2,1,"NOOP",["Matching recorded request","No duplicate change"]],
+[2,2,1,"HOLD",["Expected version differs from observed version","No change committed"]],
+[2,2,1,"HOLD",["Request identity has conflicting parameters","No change committed"]]
+];
+const el=id=>document.getElementById(id);
+function render(run){
+const [before,after,count,terminal,logs]=scenarios[Number(el("scenario").value)];
+el("before").textContent=before;
+el("after").textContent=run?after:"—";
+el("status").textContent=run?terminal+" · Journal records: "+count:"Ready";
+el("log").textContent=run?logs.join("\n")+"\nTERMINAL: "+terminal:"Select a scenario and run.";
+}
+el("scenario").addEventListener("change",()=>render(false));
+el("run").addEventListener("click",()=>render(true));
+el("reset").addEventListener("click",()=>render(false));
+render(false);
+</script>
+</body></html>

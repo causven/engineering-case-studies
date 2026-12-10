@@ -21,6 +21,8 @@ General technical perspectives on the design of trustworthy AI-driven systems. T
 
 - [Post-Quantum Security in Next-Generation AI Infrastructure](engineering-insights/post-quantum-security-in-ai-infrastructure/README.md) — cryptographic agility, trust boundaries and enterprise qualification.
 
+- [Beyond AI Automation: The Architecture of Governed Autonomous Engineering](engineering-insights/beyond-ai-automation/README.md) — conceptual principles, standalone transaction example and reproducible local tests.
+
 ## Engineering principles
 
 Our approach emphasizes explicit authority, bounded changes, security by design, recoverability and evidence-based verification. A successful intervention must address the identified problem without unnecessarily disrupting legitimate application behavior.

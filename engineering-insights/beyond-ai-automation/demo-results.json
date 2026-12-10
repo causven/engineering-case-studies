@@ -1,0 +1,85 @@
+{
+  "scope": "in-memory SQLite teaching example only",
+  "passed": 6,
+  "total": 6,
+  "cases": [
+    {
+      "case": "authorized",
+      "before": [
+        1,
+        0
+      ],
+      "after": [
+        2,
+        1
+      ],
+      "terminal": "COMMITTED",
+      "result": "PASS"
+    },
+    {
+      "case": "injected_failure",
+      "before": [
+        1,
+        0
+      ],
+      "after": [
+        1,
+        0
+      ],
+      "terminal": "ROLLED_BACK",
+      "result": "PASS"
+    },
+    {
+      "case": "unauthorized",
+      "before": [
+        1,
+        0
+      ],
+      "after": [
+        1,
+        0
+      ],
+      "terminal": "DENIED",
+      "result": "PASS"
+    },
+    {
+      "case": "duplicate",
+      "before": [
+        2,
+        1
+      ],
+      "after": [
+        2,
+        1
+      ],
+      "terminal": "NOOP",
+      "result": "PASS"
+    },
+    {
+      "case": "stale_baseline",
+      "before": [
+        2,
+        1
+      ],
+      "after": [
+        2,
+        1
+      ],
+      "terminal": "HOLD",
+      "result": "PASS"
+    },
+    {
+      "case": "conflicting_intent",
+      "before": [
+        2,
+        1
+      ],
+      "after": [
+        2,
+        1
+      ],
+      "terminal": "HOLD",
+      "result": "PASS"
+    }
+  ]
+}
