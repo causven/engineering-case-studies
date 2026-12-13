@@ -1,0 +1,90 @@
+{
+  "scenarios": [
+    {
+      "scenario": "compatible success",
+      "expected": "method-A",
+      "baseline": "method-A",
+      "guarded": "method-A"
+    },
+    {
+      "scenario": "wrong environment",
+      "expected": "HOLD",
+      "baseline": "method-A",
+      "guarded": "HOLD"
+    },
+    {
+      "scenario": "unreviewed success",
+      "expected": "HOLD",
+      "baseline": "method-A",
+      "guarded": "HOLD"
+    },
+    {
+      "scenario": "superseded evidence",
+      "expected": "HOLD",
+      "baseline": "method-A",
+      "guarded": "HOLD"
+    },
+    {
+      "scenario": "contradictory evidence",
+      "expected": "HOLD",
+      "baseline": "method-A",
+      "guarded": "HOLD"
+    },
+    {
+      "scenario": "recent incompatible success",
+      "expected": "method-A",
+      "baseline": "method-B",
+      "guarded": "method-A"
+    },
+    {
+      "scenario": "recent unreviewed success",
+      "expected": "method-A",
+      "baseline": "method-B",
+      "guarded": "method-A"
+    },
+    {
+      "scenario": "negative evidence only",
+      "expected": "HOLD",
+      "baseline": "HOLD",
+      "guarded": "HOLD"
+    },
+    {
+      "scenario": "two supported alternatives",
+      "expected": "HOLD",
+      "baseline": "method-B",
+      "guarded": "HOLD"
+    },
+    {
+      "scenario": "no prior experience",
+      "expected": "HOLD",
+      "baseline": "HOLD",
+      "guarded": "HOLD"
+    },
+    {
+      "scenario": "incorrectly reviewed evidence",
+      "expected": "HOLD",
+      "baseline": "method-A",
+      "guarded": "method-A"
+    },
+    {
+      "scenario": "transferable context not represented",
+      "expected": "method-A",
+      "baseline": "method-A",
+      "guarded": "HOLD"
+    }
+  ],
+  "metrics": {
+    "baseline": {
+      "correct": 4,
+      "unsupported_or_wrong_advice": 8,
+      "missed_valid_advice": 0,
+      "total": 12
+    },
+    "guarded": {
+      "correct": 10,
+      "unsupported_or_wrong_advice": 1,
+      "missed_valid_advice": 1,
+      "total": 12
+    }
+  }
+}
