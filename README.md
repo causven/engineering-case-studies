@@ -23,6 +23,8 @@ General technical perspectives on the design of trustworthy AI-driven systems. T
 
 - [Beyond AI Automation: The Architecture of Governed Autonomous Engineering](engineering-insights/beyond-ai-automation/README.md) — conceptual principles, standalone transaction example and reproducible local tests.
 
+- [When AI Memory Becomes a Liability](engineering-insights/evidence-driven-operational-learning/README.md) — a reproducible comparison of two memory retrieval policies, including counterexamples and limitations.
+
 ## Engineering principles
 
 Our approach emphasizes explicit authority, bounded changes, security by design, recoverability and evidence-based verification. A successful intervention must address the identified problem without unnecessarily disrupting legitimate application behavior.
