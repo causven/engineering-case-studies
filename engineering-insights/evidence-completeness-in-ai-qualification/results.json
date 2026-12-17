@@ -1,0 +1,115 @@
+{
+  "scenarios": [
+    {
+      "scenario": "complete",
+      "naive_green": true,
+      "report_decision": "REPORT_ACCEPTED",
+      "expected": "REPORT_ACCEPTED",
+      "reason": "complete matching report; truth not established"
+    },
+    {
+      "scenario": "missing_test",
+      "naive_green": true,
+      "report_decision": "HOLD",
+      "expected": "HOLD",
+      "reason": "missing, repeated or unexpected test identifier"
+    },
+    {
+      "scenario": "duplicate_replaces_test",
+      "naive_green": true,
+      "report_decision": "HOLD",
+      "expected": "HOLD",
+      "reason": "missing, repeated or unexpected test identifier"
+    },
+    {
+      "scenario": "unexpected_test",
+      "naive_green": true,
+      "report_decision": "HOLD",
+      "expected": "HOLD",
+      "reason": "missing, repeated or unexpected test identifier"
+    },
+    {
+      "scenario": "extra_test",
+      "naive_green": true,
+      "report_decision": "HOLD",
+      "expected": "HOLD",
+      "reason": "missing, repeated or unexpected test identifier"
+    },
+    {
+      "scenario": "wrong_plan",
+      "naive_green": true,
+      "report_decision": "HOLD",
+      "expected": "HOLD",
+      "reason": "context mismatch: plan_id"
+    },
+    {
+      "scenario": "stale_run",
+      "naive_green": true,
+      "report_decision": "HOLD",
+      "expected": "HOLD",
+      "reason": "context mismatch: run_id"
+    },
+    {
+      "scenario": "wrong_scope",
+      "naive_green": true,
+      "report_decision": "HOLD",
+      "expected": "HOLD",
+      "reason": "context mismatch: scope"
+    },
+    {
+      "scenario": "mandatory_skip",
+      "naive_green": false,
+      "report_decision": "HOLD",
+      "expected": "HOLD",
+      "reason": "mandatory test skipped"
+    },
+    {
+      "scenario": "reported_failure",
+      "naive_green": false,
+      "report_decision": "FAIL",
+      "expected": "FAIL",
+      "reason": "reported failure in complete roster"
+    },
+    {
+      "scenario": "empty_report",
+      "naive_green": false,
+      "report_decision": "HOLD",
+      "expected": "HOLD",
+      "reason": "missing, repeated or unexpected test identifier"
+    },
+    {
+      "scenario": "malformed_status",
+      "naive_green": false,
+      "report_decision": "HOLD",
+      "expected": "HOLD",
+      "reason": "invalid result row"
+    },
+    {
+      "scenario": "missing_status",
+      "naive_green": false,
+      "report_decision": "HOLD",
+      "expected": "HOLD",
+      "reason": "invalid result row"
+    },
+    {
+      "scenario": "reordered_results",
+      "naive_green": true,
+      "report_decision": "REPORT_ACCEPTED",
+      "expected": "REPORT_ACCEPTED",
+      "reason": "complete matching report; truth not established"
+    },
+    {
+      "scenario": "fabricated_complete_report",
+      "naive_green": true,
+      "report_decision": "REPORT_ACCEPTED",
+      "expected": "REPORT_ACCEPTED",
+      "reason": "complete matching report; truth not established"
+    }
+  ],
+  "metrics": {
+    "fixtures": 15,
+    "naive_green_for_hold_or_fail": 7,
+    "report_gate_matches_expected": 15,
+    "note": "Expected decisions concern report acceptance, not proof of actual execution."
+  }
+}

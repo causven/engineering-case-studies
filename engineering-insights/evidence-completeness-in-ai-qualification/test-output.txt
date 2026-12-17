@@ -1,0 +1,8 @@
+test_fixture_decisions_and_baseline (__main__.ReportGateTests.test_fixture_decisions_and_baseline) ... ok
+test_indistinguishable_reports (__main__.ReportGateTests.test_indistinguishable_reports) ... ok
+test_metrics (__main__.ReportGateTests.test_metrics) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
