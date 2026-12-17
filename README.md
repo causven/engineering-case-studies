@@ -25,6 +25,8 @@ General technical perspectives on the design of trustworthy AI-driven systems. T
 
 - [When AI Memory Becomes a Liability](engineering-insights/evidence-driven-operational-learning/README.md) — a reproducible comparison of two memory retrieval policies, including counterexamples and limitations.
 
+- [When All Tests Pass, What Was Actually Tested?](engineering-insights/evidence-completeness-in-ai-qualification/README.md) — a reproducible experiment on mandatory test coverage, report completeness and the limits of report-level validation.
+
 ## Engineering principles
 
 Our approach emphasizes explicit authority, bounded changes, security by design, recoverability and evidence-based verification. A successful intervention must address the identified problem without unnecessarily disrupting legitimate application behavior.
