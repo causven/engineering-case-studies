@@ -27,6 +27,8 @@ General technical perspectives on the design of trustworthy AI-driven systems. T
 
 - [When All Tests Pass, What Was Actually Tested?](engineering-insights/evidence-completeness-in-ai-qualification/README.md) — a reproducible experiment on mandatory test coverage, report completeness and the limits of report-level validation.
 
+- [When HTTP 200 Lies: Semantic Integrity in Enterprise Distributed Systems](engineering-insights/semantic-integrity-in-distributed-systems/README.md) — standalone SQLite and HTTP teaching experiments on response semantics and persisted state.
+
 ## Engineering principles
 
 Our approach emphasizes explicit authority, bounded changes, security by design, recoverability and evidence-based verification. A successful intervention must address the identified problem without unnecessarily disrupting legitimate application behavior.
