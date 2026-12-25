@@ -1,0 +1,12 @@
+test_contended_single_use (test_demo.LabTests.test_contended_single_use) ... ok
+test_expiry_boundary (test_demo.LabTests.test_expiry_boundary) ... ok
+test_scenarios (test_demo.LabTests.test_scenarios) ... ok
+test_wrong_context_does_not_consume (test_demo.LabTests.test_wrong_context_does_not_consume) ... ok
+test_concurrent_caps_and_release (test_runtime.RuntimeTests.test_concurrent_caps_and_release) ... ok
+test_missing_evidence (test_runtime.RuntimeTests.test_missing_evidence) ... ok
+test_running_job_cancellation (test_runtime.RuntimeTests.test_running_job_cancellation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.081s
+
+OK

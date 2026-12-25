@@ -1,0 +1,11 @@
+E01 tenant: baseline=False protected=True
+E02 concurrent session: baseline=False protected=True
+E03 replay: baseline=False protected=True
+E04 stale epoch: baseline=False protected=True
+E05 target: baseline=False protected=True
+E06 scope: baseline=False protected=True
+E07 cancellation: baseline=False protected=True
+E08 evidence attribution: baseline=False protected=True
+E09 resource cap: baseline=False protected=True
+E10 fail closed: baseline=False protected=True
+10/10 protected scenario assertions; 0/10 baseline.
