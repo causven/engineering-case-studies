@@ -31,6 +31,8 @@ General technical perspectives on the design of trustworthy AI-driven systems. T
 
 - [Beyond MCP Connectivity: Engineering Verifiable Multi-Tenant AI Execution](engineering-insights/cross-tenant-authority-in-ai-infrastructure/README.md) — standalone synthetic experiments on authority isolation, concurrency, cancellation and evidence integrity.
 
+- [Linux Runtime Attestation: Identity Is Not State](engineering-insights/linux-runtime-attestation/README.md) — reproducible Linux experiments on process identity, runtime state, signed observations and transactional replay prevention.
+
 ## Engineering principles
 
 Our approach emphasizes explicit authority, bounded changes, security by design, recoverability and evidence-based verification. A successful intervention must address the identified problem without unnecessarily disrupting legitimate application behavior.
