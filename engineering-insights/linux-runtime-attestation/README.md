@@ -75,3 +75,10 @@ The V10 local regression recorded four native experiments and 35 Python tests pa
 ## Security boundary
 
 The kernel, procfs, collector, verifier key enrollment, clock and ledger storage are trusted. A compromised collector can sign false claims. The ledger provides conditional single-use consumption, not exactly-once response delivery. Boot and namespace mismatches were tested using altered identities, not actual reboot or namespace creation. PID reuse, power-loss durability, storage rollback, independent administrative custody, atomic multi-attribute snapshots and continuous policy enforcement are not qualified. The identity check precedes the ledger transaction; it does not establish subject liveness at commit. This is a research demonstration, not production attestation software.
+
+---
+
+<p align="center">
+  <strong>CAUSVEN — Enterprise Technology &amp; AI Orchestration</strong><br>
+  <a href="https://causven.com/?utm_source=chatgpt.com"><strong>causven.com</strong></a>
+</p>
