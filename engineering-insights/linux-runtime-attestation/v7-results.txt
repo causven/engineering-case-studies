@@ -1,0 +1,9 @@
+test_crash_after_commit (__main__.MultiprocessTests.test_crash_after_commit) ... ok
+test_crash_before_commit (__main__.MultiprocessTests.test_crash_before_commit) ... ok
+test_eight_processes (__main__.MultiprocessTests.test_eight_processes) ... ok
+test_new_verifier_rejects_replay (__main__.MultiprocessTests.test_new_verifier_rejects_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 22.483s
+
+OK
