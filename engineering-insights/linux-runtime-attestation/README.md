@@ -79,6 +79,7 @@ The kernel, procfs, collector, verifier key enrollment, clock and ledger storage
 ---
 
 <p>
-  <a href="https://causven.com/"><img align="right" alt="causven.com" src="https://img.shields.io/badge/causven.com-00000000?style=flat&amp;labelColor=00000000&amp;color=00000000"></a>
   <strong>CAUSVEN — Enterprise Technology &amp; AI Orchestration</strong>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://causven.com/">causven.com</a>
 </p>
