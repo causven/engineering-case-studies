@@ -70,7 +70,7 @@ python -m pip install -r requirements.txt
 bash run-tests.sh
 ```
 
-The V10 local regression recorded four native experiments and 35 Python tests passing. Individual suite logs are in `v10-results.txt`; the outer command exit status was not captured. Hosted CI has not yet been executed. See `RESEARCH-LOG.md` for the experimental history and references.
+The V10 local regression recorded four native experiments and 35 Python tests passing. Individual suite logs are in `v10-results.txt`; the outer command exit status was not captured. The first integrated hosted CI runs succeeded, including the [Node.js 24 workflow run](https://github.com/causven/engineering-case-studies/actions/runs/52150236899). The research log preserves historical observations made before hosted CI was executed. See `RESEARCH-LOG.md` for the experimental history and references.
 
 ## Security boundary
 
