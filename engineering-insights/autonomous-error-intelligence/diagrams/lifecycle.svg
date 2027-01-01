@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="490" viewBox="0 0 1040 490" role="img" aria-labelledby="title desc">
+<title id="title">Incident and review lifecycle</title><desc id="desc">A failure is open until a matching corrective proposal is independently reviewed. A withdrawal or superseding failure makes the incident open again, while new incidents remain independently open.</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#52738a"/></marker></defs>
+<rect width="1040" height="490" rx="18" fill="#f3f6fa"/>
+<g font-family="Arial,sans-serif" fill="#15283a">
+<text x="44" y="46" font-size="15" font-weight="bold" letter-spacing="2" fill="#376b85">CAUSVEN / ENGINEERING INSIGHTS</text><text x="44" y="86" font-size="29" font-weight="bold">Failure and corrective evidence lifecycle</text>
+<g stroke="#52738a" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M245 190H295"/><path d="M500 190H550"/><path d="M755 190H805"/><path d="M900 250V320"/><path d="M805 365H145V250"/></g>
+<g stroke-width="1.5"><rect x="44" y="135" width="201" height="115" rx="10" fill="#fff0e3" stroke="#d69f66"/><rect x="295" y="135" width="205" height="115" rx="10" fill="#fff" stroke="#bacdd9"/><rect x="550" y="135" width="205" height="115" rx="10" fill="#fff" stroke="#bacdd9"/><rect x="805" y="135" width="191" height="115" rx="10" fill="#e8f4f3" stroke="#42928c"/><rect x="805" y="320" width="191" height="90" rx="10" fill="#fff0e3" stroke="#d69f66"/></g>
+<g font-weight="bold" font-size="18"><text x="61" y="170">Failure recorded</text><text x="312" y="170">Correction draft</text><text x="567" y="170">Review evidence</text><text x="822" y="170">Supported</text><text x="822" y="350">Withdrawal</text></g>
+<g font-size="14"><text x="61" y="197">Incident remains open</text><text x="61" y="222">HOLD</text><text x="312" y="197">Exact incident + revision</text><text x="312" y="222">Still HOLD</text><text x="567" y="197">Distinct actor labels</text><text x="567" y="222">Current PASS required</text><text x="822" y="197">Advisory only</text><text x="822" y="222">No execution grant</text><text x="822" y="373">Or superseding FAIL</text><text x="822" y="393">No old-verdict fallback</text></g>
+<text x="310" y="350" font-size="16" fill="#97551b">If no other valid proposal covers the incident: re-open</text>
+<rect x="44" y="427" width="952" height="37" rx="8" fill="#1e3348"/><text x="65" y="451" font-size="15" fill="#fff">Unknown outcomes stay HOLD. Every newly recorded failure requires its own supporting evidence.</text>
+</g></svg>

@@ -1,0 +1,40 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux",
+  "clock": "perf_counter_ns",
+  "rounds": 7,
+  "repetitions_per_round": 1000,
+  "decisions_per_round_per_policy": 40000,
+  "timing_unit": "ns/decision (corpus mean per round)",
+  "policies": {
+    "baseline": {
+      "samples": [
+        1104.140125,
+        907.8092,
+        882.37815,
+        1125.201375,
+        1235.541325,
+        1176.829625,
+        1181.861925
+      ],
+      "median": 1125.201375,
+      "min": 882.37815,
+      "max": 1235.541325
+    },
+    "evidence_aware": {
+      "samples": [
+        14474.2015,
+        11672.982625,
+        9089.88305,
+        9110.007675,
+        8840.3715,
+        9070.780625,
+        9692.700275
+      ],
+      "median": 9110.007675,
+      "min": 8840.3715,
+      "max": 14474.2015
+    }
+  },
+  "limitations": "Local microbenchmark only; no LLM, disk I/O, network, authorization, real operation, or statistical workload inference."
+}

@@ -1,0 +1,10 @@
+test_corpus_and_metric_accounting (__main__.LifecycleTests.test_corpus_and_metric_accounting) ... ok
+test_determinism_and_no_input_mutation (__main__.LifecycleTests.test_determinism_and_no_input_mutation) ... ok
+test_fixture_decisions_and_reasons (__main__.LifecycleTests.test_fixture_decisions_and_reasons) ... ok
+test_indistinguishable_input (__main__.LifecycleTests.test_indistinguishable_input) ... ok
+test_invalid_request_and_event_container (__main__.LifecycleTests.test_invalid_request_and_event_container) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.006s
+
+OK

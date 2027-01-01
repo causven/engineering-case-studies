@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CAUSVEN | Autonomous Error Intelligence</title>
+<style>
+:root{color-scheme:light;--ink:#172b3b;--muted:#607482;--line:#d9e3e8;--green:#147b72;--amber:#9b551b;--paper:#f3f6f9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}header{background:#152d40;color:white;padding:28px 32px 32px}header .inside,main{max-width:1180px;margin:auto}.brand{font-size:13px;font-weight:700;letter-spacing:2px;color:#8fd7cd}.sub{color:#c3d6e0;max-width:770px;margin:8px 0 0}h1{font-size:clamp(28px,4vw,40px);line-height:1.13;margin:12px 0 0;letter-spacing:-.7px}main{padding:24px 24px 48px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.metric,section{background:white;border:1px solid var(--line);border-radius:12px;padding:20px}.metric strong{display:block;font-size:30px;letter-spacing:-1px}.muted{color:var(--muted);font-size:13px}.workspace{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 6px}label{display:block;font-weight:650;font-size:13px;margin:12px 0 5px}input,select,button{font:inherit}input,select{width:100%;border:1px solid #b9ccd7;border-radius:6px;padding:9px;background:white;color:var(--ink)}.scenario-list{max-height:620px;overflow:auto;display:flex;flex-direction:column;gap:4px;padding-top:12px}.scenario{cursor:pointer;text-align:left;background:white;border:1px solid transparent;padding:9px 10px;border-radius:7px;color:var(--ink);font-size:13px}.scenario:hover{background:#f0f5f8}.scenario[aria-current="true"]{border-color:#5a9a94;background:#eaf5f3;font-weight:650}.scenario small{display:block;color:var(--muted)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #31877e;outline-offset:2px}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}.decision{padding:12px;border:1px solid var(--line);border-radius:8px;min-width:0}.status{display:block;font-weight:800;font-size:13px;margin:4px 0;overflow-wrap:anywhere}.clear{color:var(--green)}.hold{color:var(--amber)}.reason{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.context{font-family:ui-monospace,monospace;font-size:13px;background:#edf2f6;padding:10px;border-radius:6px;overflow-wrap:anywhere}.timeline{display:grid;gap:10px;margin:12px 0}.event{border-left:3px solid #8da7b7;background:#f4f7f9;padding:12px 14px;border-radius:0 7px 7px 0;overflow-wrap:anywhere}.event strong{font-size:14px}.event p{font-size:13px;margin:3px 0 0}.alert{background:#fff4e6;border:1px solid #e6bf90;color:#784315;padding:12px;border-radius:8px;margin:14px 0}.scope{margin-top:16px;padding:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}footer{margin-top:24px;color:var(--muted);font-size:13px}a{color:#216e84}@media(max-width:780px){header{padding:22px 18px}main{padding:16px}.workspace{grid-template-columns:1fr}.scenario-list{max-height:220px}.metrics{grid-template-columns:1fr 1fr}.metrics .metric:last-child{grid-column:span 2}.results{grid-template-columns:1fr}.metric,section{padding:15px}}
+</style></head>
+<body><header><div class="inside"><div class="brand">CAUSVEN · ENGINEERING INSIGHTS</div><h1>Autonomous Error Intelligence</h1><p class="sub">Explore how incident-specific evidence and revocations influence advisory decisions. Interactive playback of recorded synthetic Python results — not live inference or authorization.</p></div></header>
+<main><div class="metrics" id="metrics"></div><div class="workspace"><section aria-label="Scenario explorer"><h2>Scenarios</h2><label for="category">Category</label><select id="category"></select><label for="search">Search by title or ID</label><input id="search" type="search" placeholder="e.g. revocation"><div class="scenario-list" id="list"></div></section><section aria-live="polite" id="detail"><h2 id="case-title"></h2><div class="context" id="context"></div><div class="results" id="results"></div><div id="warning"></div><h3>Recorded event sequence</h3><div class="timeline" id="timeline"></div><div class="scope">Eligibility is advisory only. Actor labels are not authenticated identities. A complete visible history is assumed, not independently established.</div></section></div><footer>40 intentionally constructed fixtures · Python results embedded in this file · No network calls, execution or product qualification. <a href="README.md">Study documentation</a></footer></main>
+<script>
+"use strict";
+const dataset=/* DATA */;
+const byId=id=>document.getElementById(id);
+function el(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;}
+const fixtures=dataset.fixtures;const rows=new Map(dataset.results.scenarios.map(x=>[x.id,x]));
+const metrics=dataset.results.metrics;
+for(const [caption,value,description] of [["Latest-outcome comparator",metrics.baseline.matched+"/40","matches against fixture oracle"],["Incident-centred policy",metrics.evidence_aware.matched+"/40","matches against fixture oracle"],["Known counterexample","1","forged actor label; not detectable from input"]]){
+ const card=el("div","metric");card.append(el("span","muted",caption),el("strong","",value),el("span","muted",description));byId("metrics").append(card);
+}
+const categories=["All categories",...new Set(fixtures.map(x=>x.category))];
+for(const category of categories){const opt=el("option","",category);opt.value=category;byId("category").append(opt);}
+let selected="AEI-06";
+function renderList(){
+ const q=byId("search").value.toLowerCase(),category=byId("category").value;
+ const subset=fixtures.filter(c=>(category==="All categories"||c.category===category)&&(`${c.id} ${c.title}`).toLowerCase().includes(q));
+ const list=byId("list");list.replaceChildren();
+ if(!subset.some(c=>c.id===selected)){selected=subset[0]?.id||null;}
+ for(const c of subset){const btn=el("button","scenario",c.title);btn.type="button";btn.dataset.id=c.id;btn.setAttribute("aria-current",String(c.id===selected));btn.append(el("small","",c.id+" · "+c.category));btn.addEventListener("click",()=>{selected=c.id;for(const b of list.children)b.setAttribute("aria-current",String(b.dataset.id===selected));renderDetail();});list.append(btn);}
+ renderDetail();
+}
+function renderDetail(){
+ const f=fixtures.find(x=>x.id===selected);
+ for(const id of ["results","timeline","warning"])byId(id).replaceChildren();
+ if(!f){byId("case-title").textContent="No matching scenarios";byId("context").textContent="Change the filters to continue.";return;}
+ const row=rows.get(f.id);byId("case-title").textContent=f.id+" — "+f.title;
+ byId("context").textContent="Context: "+f.request.context+"  ·  Method: "+f.request.method+"  ·  Revision: "+f.request.revision;
+ for(const [label,d] of [["Fixture oracle",row.expected],["Latest outcome",row.baseline],["Incident-centred",row.evidence_aware]]){
+  const card=el("div","decision");card.append(el("span","muted",label),el("strong","status "+(d.status==="HOLD"?"hold":"clear"),d.status.replaceAll("_"," ")),el("span","reason",d.reason.replaceAll("_"," ")));byId("results").append(card);
+ }
+ if(f.limitation)byId("warning").append(el("div","alert",f.limitation+" Both visible-input policies miss this case."));
+ if(!f.events.length)byId("timeline").append(el("p","muted","No recorded events in this fixture."));
+ f.events.forEach((e,i)=>{
+  const div=el("div","event");div.append(el("strong","",String(i+1).padStart(2,"0")+" · "+String(e.kind).toUpperCase()+" · "+e.id));
+  const parts=Object.entries(e).filter(([k])=>!["id","kind"].includes(k)).map(([k,v])=>k+": "+String(v));
+  div.append(el("p","",parts.join("  ·  ")));byId("timeline").append(div);
+ });
+}
+byId("category").addEventListener("change",renderList);byId("search").addEventListener("input",renderList);renderList();
+</script></body></html>

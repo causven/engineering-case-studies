@@ -1,0 +1,6 @@
+PASS initial scenario, corpus and summary
+PASS search and intentional counterexample
+PASS empty filter
+PASS category filter
+PASS selection, timeline, warning reset
+5/5 DOM-double smoke groups passed; real browser launch unavailable in build environment.

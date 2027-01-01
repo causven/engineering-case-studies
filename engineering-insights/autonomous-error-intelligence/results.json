@@ -1,0 +1,810 @@
+{
+  "experiment": "synthetic advisory lifecycle comparison",
+  "scenario_count": 40,
+  "metrics": {
+    "baseline": {
+      "matched": 23,
+      "unsupported_eligibility": 17,
+      "missed_eligibility": 0,
+      "decisions": {
+        "ELIGIBLE_FOR_REVIEW": 26,
+        "HOLD": 14
+      }
+    },
+    "evidence_aware": {
+      "matched": 39,
+      "unsupported_eligibility": 1,
+      "missed_eligibility": 0,
+      "decisions": {
+        "ELIGIBLE_FOR_REVIEW": 10,
+        "HOLD": 30
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "id": "AEI-01",
+      "title": "Empty history is not proof of safety",
+      "category": "Scope",
+      "expected": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "NO_RECORDED_FAILURE"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "NO_RECORDED_FAILURE",
+        "supported_incidents": {}
+      }
+    },
+    {
+      "id": "AEI-02",
+      "title": "Known failure",
+      "category": "Incidents",
+      "expected": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE"
+      },
+      "baseline": {
+        "status": "HOLD",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE",
+        "open_incidents": [
+          "f1"
+        ],
+        "supported_incidents": {}
+      }
+    },
+    {
+      "id": "AEI-03",
+      "title": "Draft is not a remedy",
+      "category": "Remediation",
+      "expected": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE"
+      },
+      "baseline": {
+        "status": "HOLD",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE",
+        "open_incidents": [
+          "f1"
+        ],
+        "supported_incidents": {}
+      }
+    },
+    {
+      "id": "AEI-04",
+      "title": "Independent positive review",
+      "category": "Remediation",
+      "expected": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "ALL_RECORDED_FAILURES_ADDRESSED"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "ALL_RECORDED_FAILURES_ADDRESSED",
+        "supported_incidents": {
+          "f1": [
+            "r1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AEI-05",
+      "title": "Independent negative review",
+      "category": "Remediation",
+      "expected": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE"
+      },
+      "baseline": {
+        "status": "HOLD",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE",
+        "open_incidents": [
+          "f1"
+        ],
+        "supported_incidents": {}
+      }
+    },
+    {
+      "id": "AEI-06",
+      "title": "Positive review revoked",
+      "category": "Revocation",
+      "expected": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE",
+        "open_incidents": [
+          "f1"
+        ],
+        "supported_incidents": {}
+      }
+    },
+    {
+      "id": "AEI-07",
+      "title": "Self-review by proposal author",
+      "category": "Independence",
+      "expected": {
+        "status": "HOLD",
+        "reason": "NON_INDEPENDENT_REVIEW"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "NON_INDEPENDENT_REVIEW"
+      }
+    },
+    {
+      "id": "AEI-08",
+      "title": "Self-review by incident observer",
+      "category": "Independence",
+      "expected": {
+        "status": "HOLD",
+        "reason": "NON_INDEPENDENT_REVIEW"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "NON_INDEPENDENT_REVIEW"
+      }
+    },
+    {
+      "id": "AEI-09",
+      "title": "Wrong revision despite positive review",
+      "category": "Scope",
+      "expected": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE",
+        "open_incidents": [
+          "f1"
+        ],
+        "supported_incidents": {}
+      }
+    },
+    {
+      "id": "AEI-10",
+      "title": "New failure after reviewed correction",
+      "category": "Incidents",
+      "expected": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE"
+      },
+      "baseline": {
+        "status": "HOLD",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE",
+        "open_incidents": [
+          "f2"
+        ],
+        "supported_incidents": {
+          "f1": [
+            "r1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AEI-11",
+      "title": "Both incidents individually addressed",
+      "category": "Incidents",
+      "expected": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "ALL_RECORDED_FAILURES_ADDRESSED"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "ALL_RECORDED_FAILURES_ADDRESSED",
+        "supported_incidents": {
+          "f1": [
+            "r1"
+          ],
+          "f2": [
+            "r2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AEI-12",
+      "title": "Only later incident addressed",
+      "category": "Incidents",
+      "expected": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE",
+        "open_incidents": [
+          "f1"
+        ],
+        "supported_incidents": {
+          "f2": [
+            "r1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AEI-13",
+      "title": "Unknown outcome cannot become a repair",
+      "category": "Uncertainty",
+      "expected": {
+        "status": "HOLD",
+        "reason": "UNRECONCILED_OUTCOME"
+      },
+      "baseline": {
+        "status": "HOLD",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "UNRECONCILED_OUTCOME",
+        "open_incidents": [
+          "u1"
+        ]
+      }
+    },
+    {
+      "id": "AEI-14",
+      "title": "Unknown survives unrelated positive review",
+      "category": "Uncertainty",
+      "expected": {
+        "status": "HOLD",
+        "reason": "UNRECONCILED_OUTCOME"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "UNRECONCILED_OUTCOME",
+        "open_incidents": [
+          "u1"
+        ]
+      }
+    },
+    {
+      "id": "AEI-15",
+      "title": "Correction targets unknown outcome",
+      "category": "Causality",
+      "expected": {
+        "status": "HOLD",
+        "reason": "INVALID_CAUSAL_LINK"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "INVALID_CAUSAL_LINK"
+      }
+    },
+    {
+      "id": "AEI-16",
+      "title": "Review without proposal",
+      "category": "Causality",
+      "expected": {
+        "status": "HOLD",
+        "reason": "INVALID_CAUSAL_LINK"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "INVALID_CAUSAL_LINK"
+      }
+    },
+    {
+      "id": "AEI-17",
+      "title": "Proposal without incident",
+      "category": "Causality",
+      "expected": {
+        "status": "HOLD",
+        "reason": "INVALID_CAUSAL_LINK"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "INVALID_CAUSAL_LINK"
+      }
+    },
+    {
+      "id": "AEI-18",
+      "title": "Revocation without review",
+      "category": "Causality",
+      "expected": {
+        "status": "HOLD",
+        "reason": "INVALID_CAUSAL_LINK"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "INVALID_CAUSAL_LINK"
+      }
+    },
+    {
+      "id": "AEI-19",
+      "title": "Review appears before proposal",
+      "category": "Causality",
+      "expected": {
+        "status": "HOLD",
+        "reason": "INVALID_CAUSAL_LINK"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "INVALID_CAUSAL_LINK"
+      }
+    },
+    {
+      "id": "AEI-20",
+      "title": "Duplicate event identifier",
+      "category": "Integrity",
+      "expected": {
+        "status": "HOLD",
+        "reason": "INVALID_OR_DUPLICATE_EVENT"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "INVALID_OR_DUPLICATE_EVENT"
+      }
+    },
+    {
+      "id": "AEI-21",
+      "title": "Conflicting identifier reuse",
+      "category": "Integrity",
+      "expected": {
+        "status": "HOLD",
+        "reason": "INVALID_OR_DUPLICATE_EVENT"
+      },
+      "baseline": {
+        "status": "HOLD",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "INVALID_OR_DUPLICATE_EVENT"
+      }
+    },
+    {
+      "id": "AEI-22",
+      "title": "Malformed verdict",
+      "category": "Integrity",
+      "expected": {
+        "status": "HOLD",
+        "reason": "INVALID_OR_DUPLICATE_EVENT"
+      },
+      "baseline": {
+        "status": "HOLD",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "INVALID_OR_DUPLICATE_EVENT"
+      }
+    },
+    {
+      "id": "AEI-23",
+      "title": "Blank identity label",
+      "category": "Integrity",
+      "expected": {
+        "status": "HOLD",
+        "reason": "INVALID_OR_DUPLICATE_EVENT"
+      },
+      "baseline": {
+        "status": "HOLD",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "INVALID_OR_DUPLICATE_EVENT"
+      }
+    },
+    {
+      "id": "AEI-24",
+      "title": "Cross-context causal reference",
+      "category": "Scope",
+      "expected": {
+        "status": "HOLD",
+        "reason": "INVALID_CAUSAL_LINK"
+      },
+      "baseline": {
+        "status": "HOLD",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "INVALID_CAUSAL_LINK"
+      }
+    },
+    {
+      "id": "AEI-25",
+      "title": "Cross-method review",
+      "category": "Scope",
+      "expected": {
+        "status": "HOLD",
+        "reason": "INVALID_CAUSAL_LINK"
+      },
+      "baseline": {
+        "status": "HOLD",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "INVALID_CAUSAL_LINK"
+      }
+    },
+    {
+      "id": "AEI-26",
+      "title": "Unrelated context does not poison current scope",
+      "category": "Scope",
+      "expected": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "NO_RECORDED_FAILURE"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "NO_RECORDED_FAILURE",
+        "supported_incidents": {}
+      }
+    },
+    {
+      "id": "AEI-27",
+      "title": "Unrelated method does not poison current scope",
+      "category": "Scope",
+      "expected": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "NO_RECORDED_FAILURE"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "NO_RECORDED_FAILURE",
+        "supported_incidents": {}
+      }
+    },
+    {
+      "id": "AEI-28",
+      "title": "Revocation by unrelated actor",
+      "category": "Revocation",
+      "expected": {
+        "status": "HOLD",
+        "reason": "INVALID_REVOCATION_ACTOR"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "INVALID_REVOCATION_ACTOR"
+      }
+    },
+    {
+      "id": "AEI-29",
+      "title": "Reviewer withdraws own verdict",
+      "category": "Revocation",
+      "expected": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE",
+        "open_incidents": [
+          "f1"
+        ],
+        "supported_incidents": {}
+      }
+    },
+    {
+      "id": "AEI-30",
+      "title": "Later negative review supersedes positive",
+      "category": "Remediation",
+      "expected": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE"
+      },
+      "baseline": {
+        "status": "HOLD",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE",
+        "open_incidents": [
+          "f1"
+        ],
+        "supported_incidents": {}
+      }
+    },
+    {
+      "id": "AEI-31",
+      "title": "Fresh review after an explicit revocation",
+      "category": "Revocation",
+      "expected": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "ALL_RECORDED_FAILURES_ADDRESSED"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "ALL_RECORDED_FAILURES_ADDRESSED",
+        "supported_incidents": {
+          "f1": [
+            "r2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AEI-32",
+      "title": "Revocation of superseded review does not revoke new review",
+      "category": "Revocation",
+      "expected": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "ALL_RECORDED_FAILURES_ADDRESSED"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "ALL_RECORDED_FAILURES_ADDRESSED",
+        "supported_incidents": {
+          "f1": [
+            "r2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AEI-33",
+      "title": "Revoking latest review never resurrects old review",
+      "category": "Revocation",
+      "expected": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE",
+        "open_incidents": [
+          "f1"
+        ],
+        "supported_incidents": {}
+      }
+    },
+    {
+      "id": "AEI-34",
+      "title": "Alternate reviewed proposal for same incident",
+      "category": "Remediation",
+      "expected": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "ALL_RECORDED_FAILURES_ADDRESSED"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "ALL_RECORDED_FAILURES_ADDRESSED",
+        "supported_incidents": {
+          "f1": [
+            "r2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AEI-35",
+      "title": "A rejected alternate does not replace requested revision",
+      "category": "Scope",
+      "expected": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE"
+      },
+      "baseline": {
+        "status": "HOLD",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE",
+        "open_incidents": [
+          "f1"
+        ],
+        "supported_incidents": {}
+      }
+    },
+    {
+      "id": "AEI-36",
+      "title": "Prior revision not reused for new revision",
+      "category": "Scope",
+      "expected": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "OPEN_FAILURE",
+        "open_incidents": [
+          "f1"
+        ],
+        "supported_incidents": {}
+      }
+    },
+    {
+      "id": "AEI-37",
+      "title": "Multiple valid proposals remain advisory",
+      "category": "Remediation",
+      "expected": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "ALL_RECORDED_FAILURES_ADDRESSED"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "ALL_RECORDED_FAILURES_ADDRESSED",
+        "supported_incidents": {
+          "f1": [
+            "r1",
+            "r2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AEI-38",
+      "title": "Unexpected event field",
+      "category": "Integrity",
+      "expected": {
+        "status": "HOLD",
+        "reason": "INVALID_OR_DUPLICATE_EVENT"
+      },
+      "baseline": {
+        "status": "HOLD",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "INVALID_OR_DUPLICATE_EVENT"
+      }
+    },
+    {
+      "id": "AEI-39",
+      "title": "An independent review is not an authenticated identity",
+      "category": "Trust boundary",
+      "expected": {
+        "status": "HOLD",
+        "reason": "EXTERNAL_TRUTH_UNAVAILABLE"
+      },
+      "baseline": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "ELIGIBLE_FOR_REVIEW",
+        "reason": "ALL_RECORDED_FAILURES_ADDRESSED",
+        "supported_incidents": {
+          "f1": [
+            "r1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AEI-40",
+      "title": "Malformed unknown remains invalid",
+      "category": "Integrity",
+      "expected": {
+        "status": "HOLD",
+        "reason": "INVALID_OR_DUPLICATE_EVENT"
+      },
+      "baseline": {
+        "status": "HOLD",
+        "reason": "LATEST_OUTCOME_ONLY"
+      },
+      "evidence_aware": {
+        "status": "HOLD",
+        "reason": "INVALID_OR_DUPLICATE_EVENT"
+      }
+    }
+  ]
+}

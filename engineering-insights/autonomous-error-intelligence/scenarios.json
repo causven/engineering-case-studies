@@ -1,0 +1,1642 @@
+[
+  {
+    "id": "AEI-01",
+    "title": "Empty history is not proof of safety",
+    "category": "Scope",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [],
+    "expected": {
+      "status": "ELIGIBLE_FOR_REVIEW",
+      "reason": "NO_RECORDED_FAILURE"
+    }
+  },
+  {
+    "id": "AEI-02",
+    "title": "Known failure",
+    "category": "Incidents",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "OPEN_FAILURE"
+    }
+  },
+  {
+    "id": "AEI-03",
+    "title": "Draft is not a remedy",
+    "category": "Remediation",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "OPEN_FAILURE"
+    }
+  },
+  {
+    "id": "AEI-04",
+    "title": "Independent positive review",
+    "category": "Remediation",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "ELIGIBLE_FOR_REVIEW",
+      "reason": "ALL_RECORDED_FAILURES_ADDRESSED"
+    }
+  },
+  {
+    "id": "AEI-05",
+    "title": "Independent negative review",
+    "category": "Remediation",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "FAIL"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "OPEN_FAILURE"
+    }
+  },
+  {
+    "id": "AEI-06",
+    "title": "Positive review revoked",
+    "category": "Revocation",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "v1",
+        "kind": "revoke",
+        "actor": "governance",
+        "context": "lab-A",
+        "method": "transform",
+        "review": "r1"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "OPEN_FAILURE"
+    }
+  },
+  {
+    "id": "AEI-07",
+    "title": "Self-review by proposal author",
+    "category": "Independence",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "NON_INDEPENDENT_REVIEW"
+    }
+  },
+  {
+    "id": "AEI-08",
+    "title": "Self-review by incident observer",
+    "category": "Independence",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "NON_INDEPENDENT_REVIEW"
+    }
+  },
+  {
+    "id": "AEI-09",
+    "title": "Wrong revision despite positive review",
+    "category": "Scope",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v1"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "OPEN_FAILURE"
+    }
+  },
+  {
+    "id": "AEI-10",
+    "title": "New failure after reviewed correction",
+    "category": "Incidents",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "f2",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "OPEN_FAILURE"
+    }
+  },
+  {
+    "id": "AEI-11",
+    "title": "Both incidents individually addressed",
+    "category": "Incidents",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "f2",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p2",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f2",
+        "revision": "v2"
+      },
+      {
+        "id": "r2",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p2",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "ELIGIBLE_FOR_REVIEW",
+      "reason": "ALL_RECORDED_FAILURES_ADDRESSED"
+    }
+  },
+  {
+    "id": "AEI-12",
+    "title": "Only later incident addressed",
+    "category": "Incidents",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "f2",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f2",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "OPEN_FAILURE"
+    }
+  },
+  {
+    "id": "AEI-13",
+    "title": "Unknown outcome cannot become a repair",
+    "category": "Uncertainty",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "u1",
+        "kind": "unknown",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "UNRECONCILED_OUTCOME"
+    }
+  },
+  {
+    "id": "AEI-14",
+    "title": "Unknown survives unrelated positive review",
+    "category": "Uncertainty",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "u1",
+        "kind": "unknown",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "UNRECONCILED_OUTCOME"
+    }
+  },
+  {
+    "id": "AEI-15",
+    "title": "Correction targets unknown outcome",
+    "category": "Causality",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "u1",
+        "kind": "unknown",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "u1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "INVALID_CAUSAL_LINK"
+    }
+  },
+  {
+    "id": "AEI-16",
+    "title": "Review without proposal",
+    "category": "Causality",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "INVALID_CAUSAL_LINK"
+    }
+  },
+  {
+    "id": "AEI-17",
+    "title": "Proposal without incident",
+    "category": "Causality",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "INVALID_CAUSAL_LINK"
+    }
+  },
+  {
+    "id": "AEI-18",
+    "title": "Revocation without review",
+    "category": "Causality",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "v1",
+        "kind": "revoke",
+        "actor": "governance",
+        "context": "lab-A",
+        "method": "transform",
+        "review": "r1"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "INVALID_CAUSAL_LINK"
+    }
+  },
+  {
+    "id": "AEI-19",
+    "title": "Review appears before proposal",
+    "category": "Causality",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "INVALID_CAUSAL_LINK"
+    }
+  },
+  {
+    "id": "AEI-20",
+    "title": "Duplicate event identifier",
+    "category": "Integrity",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "INVALID_OR_DUPLICATE_EVENT"
+    }
+  },
+  {
+    "id": "AEI-21",
+    "title": "Conflicting identifier reuse",
+    "category": "Integrity",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "r1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "INVALID_OR_DUPLICATE_EVENT"
+    }
+  },
+  {
+    "id": "AEI-22",
+    "title": "Malformed verdict",
+    "category": "Integrity",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "approved"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "INVALID_OR_DUPLICATE_EVENT"
+    }
+  },
+  {
+    "id": "AEI-23",
+    "title": "Blank identity label",
+    "category": "Integrity",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "",
+        "context": "lab-A",
+        "method": "transform"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "INVALID_OR_DUPLICATE_EVENT"
+    }
+  },
+  {
+    "id": "AEI-24",
+    "title": "Cross-context causal reference",
+    "category": "Scope",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-B",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-B",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "INVALID_CAUSAL_LINK"
+    }
+  },
+  {
+    "id": "AEI-25",
+    "title": "Cross-method review",
+    "category": "Scope",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "other",
+        "proposal": "p1",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "INVALID_CAUSAL_LINK"
+    }
+  },
+  {
+    "id": "AEI-26",
+    "title": "Unrelated context does not poison current scope",
+    "category": "Scope",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-B",
+        "method": "transform"
+      }
+    ],
+    "expected": {
+      "status": "ELIGIBLE_FOR_REVIEW",
+      "reason": "NO_RECORDED_FAILURE"
+    }
+  },
+  {
+    "id": "AEI-27",
+    "title": "Unrelated method does not poison current scope",
+    "category": "Scope",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "other"
+      }
+    ],
+    "expected": {
+      "status": "ELIGIBLE_FOR_REVIEW",
+      "reason": "NO_RECORDED_FAILURE"
+    }
+  },
+  {
+    "id": "AEI-28",
+    "title": "Revocation by unrelated actor",
+    "category": "Revocation",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "v1",
+        "kind": "revoke",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "review": "r1"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "INVALID_REVOCATION_ACTOR"
+    }
+  },
+  {
+    "id": "AEI-29",
+    "title": "Reviewer withdraws own verdict",
+    "category": "Revocation",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "v1",
+        "kind": "revoke",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "review": "r1"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "OPEN_FAILURE"
+    }
+  },
+  {
+    "id": "AEI-30",
+    "title": "Later negative review supersedes positive",
+    "category": "Remediation",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "r2",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "FAIL"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "OPEN_FAILURE"
+    }
+  },
+  {
+    "id": "AEI-31",
+    "title": "Fresh review after an explicit revocation",
+    "category": "Revocation",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "v1",
+        "kind": "revoke",
+        "actor": "governance",
+        "context": "lab-A",
+        "method": "transform",
+        "review": "r1"
+      },
+      {
+        "id": "r2",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "ELIGIBLE_FOR_REVIEW",
+      "reason": "ALL_RECORDED_FAILURES_ADDRESSED"
+    }
+  },
+  {
+    "id": "AEI-32",
+    "title": "Revocation of superseded review does not revoke new review",
+    "category": "Revocation",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "r2",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "v1",
+        "kind": "revoke",
+        "actor": "governance",
+        "context": "lab-A",
+        "method": "transform",
+        "review": "r1"
+      }
+    ],
+    "expected": {
+      "status": "ELIGIBLE_FOR_REVIEW",
+      "reason": "ALL_RECORDED_FAILURES_ADDRESSED"
+    }
+  },
+  {
+    "id": "AEI-33",
+    "title": "Revoking latest review never resurrects old review",
+    "category": "Revocation",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "r2",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "v1",
+        "kind": "revoke",
+        "actor": "governance",
+        "context": "lab-A",
+        "method": "transform",
+        "review": "r2"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "OPEN_FAILURE"
+    }
+  },
+  {
+    "id": "AEI-34",
+    "title": "Alternate reviewed proposal for same incident",
+    "category": "Remediation",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "v1",
+        "kind": "revoke",
+        "actor": "governance",
+        "context": "lab-A",
+        "method": "transform",
+        "review": "r1"
+      },
+      {
+        "id": "p2",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r2",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p2",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "ELIGIBLE_FOR_REVIEW",
+      "reason": "ALL_RECORDED_FAILURES_ADDRESSED"
+    }
+  },
+  {
+    "id": "AEI-35",
+    "title": "A rejected alternate does not replace requested revision",
+    "category": "Scope",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v1"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "p2",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r2",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p2",
+        "verdict": "FAIL"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "OPEN_FAILURE"
+    }
+  },
+  {
+    "id": "AEI-36",
+    "title": "Prior revision not reused for new revision",
+    "category": "Scope",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v3"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "OPEN_FAILURE"
+    }
+  },
+  {
+    "id": "AEI-37",
+    "title": "Multiple valid proposals remain advisory",
+    "category": "Remediation",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      },
+      {
+        "id": "p2",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r2",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p2",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "ELIGIBLE_FOR_REVIEW",
+      "reason": "ALL_RECORDED_FAILURES_ADDRESSED"
+    }
+  },
+  {
+    "id": "AEI-38",
+    "title": "Unexpected event field",
+    "category": "Integrity",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform",
+        "extra": "unrecognized"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "INVALID_OR_DUPLICATE_EVENT"
+    }
+  },
+  {
+    "id": "AEI-39",
+    "title": "An independent review is not an authenticated identity",
+    "category": "Trust boundary",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "f1",
+        "kind": "failure",
+        "actor": "observer",
+        "context": "lab-A",
+        "method": "transform"
+      },
+      {
+        "id": "p1",
+        "kind": "proposal",
+        "actor": "author",
+        "context": "lab-A",
+        "method": "transform",
+        "incident": "f1",
+        "revision": "v2"
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "actor": "reviewer",
+        "context": "lab-A",
+        "method": "transform",
+        "proposal": "p1",
+        "verdict": "PASS"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "EXTERNAL_TRUTH_UNAVAILABLE"
+    },
+    "limitation": "Actor label is externally known to be forged; the visible event stream is identical to AEI-04."
+  },
+  {
+    "id": "AEI-40",
+    "title": "Malformed unknown remains invalid",
+    "category": "Integrity",
+    "request": {
+      "context": "lab-A",
+      "method": "transform",
+      "revision": "v2"
+    },
+    "events": [
+      {
+        "id": "u1",
+        "kind": "unknown",
+        "actor": null,
+        "context": "lab-A",
+        "method": "transform"
+      }
+    ],
+    "expected": {
+      "status": "HOLD",
+      "reason": "INVALID_OR_DUPLICATE_EVENT"
+    }
+  }
+]

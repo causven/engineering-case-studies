@@ -33,6 +33,8 @@ General technical perspectives on the design of trustworthy AI-driven systems. T
 
 - [Linux Runtime Attestation: Identity Is Not State](engineering-insights/linux-runtime-attestation/README.md) — reproducible Linux experiments on process identity, runtime state, signed observations and transactional replay prevention.
 
+- [Autonomous Error Intelligence: Evidence-Driven Failure Prevention in AI Engineering Systems](engineering-insights/autonomous-error-intelligence/README.md) — a standalone synthetic experiment on incident-specific corrective evidence, review revocation and advisory decision integrity, with 40 scenarios and reproducible local tests.
+
 ## Engineering principles
 
 Our approach emphasizes explicit authority, bounded changes, security by design, recoverability and evidence-based verification. A successful intervention must address the identified problem without unnecessarily disrupting legitimate application behavior.
